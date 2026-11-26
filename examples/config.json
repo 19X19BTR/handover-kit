@@ -1,0 +1,40 @@
+{
+  "project": "直播间数据看板",
+  "customer": "某护肤品牌电商部",
+  "owner": "唐瑞",
+  "contact": "13000000000",
+  "env_url": "https://bi.example.com",
+  "servers": ["10.0.1.21（应用）", "10.0.1.22（数据库）"],
+  "dependencies": ["Python 3.10", "MySQL 8.0", "Nginx 1.24"],
+  "services": [
+    {
+      "name": "bi-api",
+      "start": "systemctl start bi-api",
+      "stop": "systemctl stop bi-api",
+      "restart": "systemctl restart bi-api",
+      "port": 8080,
+      "log": "/var/log/bi/api.log",
+      "health_check": "curl -s localhost:8080/health"
+    },
+    {
+      "name": "bi-web",
+      "start": "systemctl start nginx",
+      "stop": "systemctl stop nginx",
+      "port": 80,
+      "log": "/var/log/nginx/access.log"
+    }
+  ],
+  "backup": "每天 02:00 全量备份 MySQL 到 /data/backup，保留 14 天",
+  "rollback": "保留上一版本目录 /opt/bi/previous，切换软链接后重启 bi-api",
+  "faq": [
+    {"q": "看板打不开怎么办", "a": "先 curl localhost:8080/health，再查 nginx error.log"},
+    {"q": "数据没更新", "a": "检查定时任务 crontab -l，以及 bi-api 日志里是否有拉取失败"}
+  ],
+  "acceptance": [
+    "能通过域名正常访问看板并完成登录",
+    "昨日 GMV / 退款率 / UV 价值三个指标与后台一致",
+    "重启 bi-api 后 30 秒内页面恢复",
+    "备份文件可在测试库恢复"
+  ],
+  "notes": "客户网络限制外网 DNS，部署时使用内网源。"
+}
