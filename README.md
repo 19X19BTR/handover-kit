@@ -1,5 +1,7 @@
 # 交付交接包生成器（handover-kit）
 
+[![CI](https://github.com/19X19BTR/handover-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/19X19BTR/handover-kit/actions/workflows/ci.yml)
+
 交付最难的部分不是把系统跑起来，而是**交付之后客户运维能不能自己接手**。文档写得含糊，三个月后半夜出故障，电话还是打给你。
 
 这个工具用一份 JSON 配置，生成四份客户能直接用的文档：
